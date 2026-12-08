@@ -1,0 +1,14 @@
+name: disk-cleanup-job
+description: One-off maintenance job to inspect disk usage on staging devices
+scheduling:
+  type: Conditional
+  selectors:
+    env: staging
+spec:
+  containers:
+    - name: cleanup
+      image: alpine:3.20
+      command: sh
+      args:
+        - -c
+        - "df -h && echo Disk check complete"

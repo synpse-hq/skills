@@ -1,0 +1,23 @@
+name: edge-api
+description: Example declarative container application scheduled by device label
+type: container
+scheduling:
+  type: Conditional
+  selectors:
+    role: edge-gateway
+    env: prod
+spec:
+  containers:
+    - name: api
+      image: ghcr.io/synpse-hq/hello-synpse-go:latest
+      ports:
+        - "8080:8080"
+      env:
+        - name: LOG_LEVEL
+          value: info
+        - name: API_TOKEN
+          fromSecret: edge-api-token
+      volumes:
+        - /var/lib/edge-api:/data
+      restartPolicy:
+        name: unless-stopped

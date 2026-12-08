@@ -1,0 +1,27 @@
+{
+  "name": "synpse-skills",
+  "owner": {
+    "name": "Synpse",
+    "email": "support@synpse.net"
+  },
+  "metadata": {
+    "description": "Agent skills for Synpse: edge device fleet management, live and historical telemetry, declarative application deployment, SSH and TCP tunnels, incident triage, and device provisioning/secrets using MCP first with CLI fallback.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "synpse-skills",
+      "description": "Manage Synpse edge device fleets, inspect live and historical telemetry, deploy declarative container applications and jobs, run SSH diagnostics and port-forwarding tunnels, triage incidents, and manage provisioning tokens and secrets — preferring Synpse MCP when authenticated and falling back to the synpse CLI.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/synpse-fleet",
+        "./skills/synpse-telemetry",
+        "./skills/synpse-applications",
+        "./skills/synpse-ssh-and-tunnels",
+        "./skills/synpse-triage",
+        "./skills/synpse-provisioning-and-secrets"
+      ]
+    }
+  ]
+}
