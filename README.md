@@ -41,8 +41,10 @@ npx skills add synpse-hq/skills --skill synpse-fleet
 Inspect live and historical CPU, memory, swap, disk, network I/O, GPU,
 temperature, and per-container telemetry for Synpse devices. Uses MCP live
 snapshots and ClickHouse history windows (`30m` to `7d`), renders interactive
-MCP App charts in supported hosts (such as T3 Code), and falls back to CLI
-diagnostics when MCP is unavailable.
+MCP App charts in supported hosts (such as T3 Code), and supports CLI live
+snapshots, history, and fleet hotspot ranking with `synpse device metrics`.
+See the [telemetry skill](skills/synpse-telemetry/SKILL.md) for reading commands,
+units, and freshness rules.
 
 ```bash
 npx skills add synpse-hq/skills --skill synpse-telemetry
