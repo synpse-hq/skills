@@ -64,6 +64,10 @@ incidents & monitors -> device status -> live & historical telemetry -> allocati
 synpse devices list --filter status=offline -o json
 synpse device inspect <device-name-or-id> -o json
 
+# Check resource pressure before moving to SSH
+synpse device metrics <device-name-or-id> -o json
+synpse device metrics history <device-name-or-id> --window last6Hours -o json
+
 # Inspect applications and tail/follow container logs
 synpse application list -o json
 synpse application inspect <app-name-or-id> -o json
@@ -73,6 +77,10 @@ synpse application logs <app-name-or-id> -d <device-name> -f
 # Open SSH for deeper host diagnostics
 synpse ssh <device-name-or-id>
 ```
+
+Interpret sources, timestamps, missing metrics, and historical aggregates using
+[synpse-telemetry](https://github.com/synpse-hq/skills/blob/main/skills/synpse-telemetry/SKILL.md). Stored fallback data can remain
+available when the device is offline.
 
 ## Safety rules
 

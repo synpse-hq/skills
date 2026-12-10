@@ -82,6 +82,9 @@ synpse devices list --filter status=online --filter labels.env=prod
 # Inspect a single device (hardware, labels, status)
 synpse device inspect <device-name-or-id> -o json
 
+# Rank latest stored telemetry across the project; inspect timestamps for freshness
+synpse device metrics fleet --sort cpu --limit 20 -o json
+
 # CLI-only lifecycle actions (require explicit user confirmation!)
 synpse device update <device-name-or-id> --desired-agent-version <version>
 synpse device update <device-name-or-id> --new-name <new-name>
@@ -95,6 +98,9 @@ Global flags available on every `synpse` command:
 - `--namespace <id-or-name>` / `SYNPSE_NAMESPACE`
 - `--controller-uri <url>` / `SYNPSE_CONTROLLER_URI` (default `https://cloud.synpse.net/api`)
 - `--access-key <key>` / `SYNPSE_ACCESS_KEY`
+
+For detailed snapshots, history, units, and freshness rules, read
+[synpse-telemetry](https://github.com/synpse-hq/skills/blob/main/skills/synpse-telemetry/SKILL.md).
 
 ## Safety rules
 
